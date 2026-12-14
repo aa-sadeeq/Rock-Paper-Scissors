@@ -15,4 +15,17 @@ function getComputerChoice(){
         
 
 }
-console.log(getComputerChoice())
+function getHumanChoice(){
+    let user=Number(prompt("Enter a number: "));
+
+    if (user >=10){
+        return "Rock";
+    }else if (user >5 && user<10){
+        return "Paper";
+    }
+    else{
+        return "Scissors";
+    }
+
+}
+console.log(getHumanChoice())
