@@ -13,19 +13,12 @@ function getComputerChoice(){
         return "Scissors"
     }
         
-
 }
-function getHumanChoice(){
-    let user=Number(prompt("Enter a number: "));
-
-    if (user >=10){
-        return "Rock";
-    }else if (user >5 && user<10){
-        return "Paper";
-    }
-    else{
-        return "Scissors";
-    }
-
+function getHumanChoice() {
+  let user = prompt("Enter Rock, Paper, or Scissors:");
+  return user;
 }
-console.log(getHumanChoice())
+
+
+let computerScore=0;
+let humanScore=0;
