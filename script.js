@@ -1,9 +1,9 @@
 function getComputerChoice(){
     const randomNumber=Math.random();
 
-    if (randomNumber >0.5){
+    if (randomNumber <0.33){
         return "Rock";
-    }else if (randomNumber < 0.3){
+    }else if (randomNumber < 0.66){
         return "Paper";
     }
     else{
@@ -11,66 +11,73 @@ function getComputerChoice(){
     }
         
 }
-function getHumanChoice() {
-  let user = prompt("Enter Rock, Paper, or Scissors:");
-  return user;
-}
-
-
 
 function playGame(){
         let computerScore=0;
         let humanScore=0;
 
-        function playRound(humanChoice,computerChoice){
-            humanChoice=humanChoice.toLowerCase()
+        const resultsDiv = document.createElement("div");
+        resultsDiv.style.marginTop = "20px";
+        resultsDiv.textContent = "Human: 0 | Computer: 0";
+        document.body.appendChild(resultsDiv);
 
+
+        function playRound(humanChoice,computerChoice){
+            if(humanScore===5 || computerScore===5){
+                return;
+            }
+            humanChoice=humanChoice.toLowerCase();
+            computerChoice=computerChoice.toLowerCase();
+            let message="";
             if (humanChoice===computerChoice){
-            console.log(`It is a draw! both chose ${humanChoice}`);
+            message=`It is a draw! both chose ${humanChoice}`;
             }else if (
                 (humanChoice==="rock" && computerChoice==="scissors") ||
                 (humanChoice==="paper" && computerChoice==="rock") ||
                 (humanChoice==="scissors" && computerChoice==="paper") 
 
             ){
-                console.log(`You won! ${humanChoice} beats ${computerChoice}`);
+                message=`You won! ${humanChoice} beats ${computerChoice}`;
                 humanScore++;
             }else {
-                console.log(`The Computer wins! ${computerChoice} beats ${humanChoice}`);
+                message=`The Computer wins! ${computerChoice} beats ${humanChoice}`;
                 computerScore++;
             }
+            score(message);
         }
-        //Round1
-        let humanSelection1=getHumanChoice()
-        let computerSelection1=getComputerChoice()
-        playRound(humanSelection1,computerSelection1)
-        //Round2
-        let humanSelection2=getHumanChoice()
-        let computerSelection2=getComputerChoice()
-        playRound(humanSelection2,computerSelection2)
-        //Round3
-        let humanSelection3=getHumanChoice()
-        let computerSelection3=getComputerChoice()
-        playRound(humanSelection3,computerSelection3)
-        //Round4
-        let humanSelection4=getHumanChoice()
-        let computerSelection4=getComputerChoice()
-        playRound(humanSelection4,computerSelection4)
-        //Round5
-        let humanSelection5=getHumanChoice()
-        let computerSelection5=getComputerChoice()
-        playRound(humanSelection5,computerSelection5)
-
-        //Declaring Total Score
-        console.log(`The total score is Human: ${humanScore} Computer: ${computerScore}`)
-
-        if (humanScore>computerScore){
-            console.log("Congratulations, you won!")
-        }else if (humanScore<computerScore){
-            console.log("Sorry, the computer won. Try again")
-        }else{
-            "It end in a tie!"
-        }
+        
+        //Creating 3 buttons
+        let btn1=document.createElement("button");
+        btn1.textContent="Rock";
+        btn1.addEventListener("click",function(){
+            playRound("rock",getComputerChoice())});
+        
+        let btn2=document.createElement("button");
+        btn2.textContent="Paper";
+        btn2.addEventListener("click",function(){
+            playRound("paper",getComputerChoice())});
+        
+        let btn3=document.createElement("button");
+        btn3.textContent="Scissors";
+        btn3.addEventListener("click",function(){
+            playRound("scissors",getComputerChoice())});
+        
+        //Adding the buttons for visibility
+        document.body.appendChild(btn1);
+        document.body.appendChild(btn2);
+        document.body.appendChild(btn3);
+        
+        // Updating running score & declaring winner at 5 points
+     function score(roundMessage) {
+        if (humanScore === 5) {
+        resultsDiv.textContent = `${roundMessage} — YOU WIN! Final score: Human ${humanScore}, Computer ${computerScore}`;
+        } else if (computerScore === 5) {
+        resultsDiv.textContent = `${roundMessage} — COMPUTER WINS! Final score: Human ${humanScore}, Computer ${computerScore}`;
+        } else {
+        resultsDiv.textContent = `${roundMessage} | Human: ${humanScore}, Computer: ${computerScore}`;
+    }
+  }
+        
 
 }
 playGame()
